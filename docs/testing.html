@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testing and feedback · Software engineering rules</title>
+  <style>
+    :root { color-scheme: light dark; font: 100%/1.55 system-ui, sans-serif; }
+    body { max-width: 72ch; margin: 2rem auto; padding: 0 1rem 2rem; overflow-wrap: anywhere; }
+    h1, h2 { line-height: 1.2; margin: 1.5em 0 .5em; }
+    header p { font-size: .875rem; }
+    li + li { margin-top: .5em; }
+    code { font-size: .95em; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Testing and feedback</h1>
+  <p>Current · Updated <time datetime="2026-12-24">24 December 2026</time></p>
+</header>
+<main>
+<h2 id="checks">Choose a focused check</h2>
+<p>Identify which repository runs the relevant checks, including any host
+that tests linked packages. Start with one quick configuration. Confirm the
+requested component and configuration actually ran. A fallback, skipped test
+or empty suite cannot establish that behavior. Stop when the result is clear.
+Report what was exercised, the result and any gaps.</p>
+<p>Keep laptop checks short. For browser or benchmark sessions longer than
+a few minutes, prepare a handoff for a suitable runner with the exact commands,
+expected duration, inputs and comparison criteria. State what needs real hardware.</p>
+
+<h2 id="performance">Measure the user's workload</h2>
+<p>Compare the same workload before and after the change. Interleave runs and
+repeat the baseline to estimate noise. Record the revision, device, environment,
+power and thermal state, settings and actual backend. Separate first use,
+steady operation and end-to-end cost, including copies and worker transfers.
+Verify that the output still matches. On a VM without a GPU, use paired
+differences only. Measure device performance on the device.</p>
+
+<h2 id="servers">Local servers and devices</h2>
+<p>Reuse a compatible server. For automated work, use the project's
+credential-free startup command, such as <code>npm run llm-dev</code> where
+defined. Stop servers and child processes you started before returning, unless
+the user asked to keep them running. Leave other people's processes alone.</p>
+<p>For hands-on review, give the exact working directory, normal startup command
+and steps to try in the user's own session. On another device, use the reachable
+HTTPS address or QR code printed by startup. Check the capabilities the task
+depends on. State what an <a href="https://github.com/foss-earth/docs/blob/main/docs/agent-testing.md">emulated device</a>
+cannot establish, such as touch feel or headset comfort.</p>
+
+<h2 id="screenshots">Review visible changes</h2>
+<p>Inspect changed UI in screenshots before claiming it works. Exercise relevant
+viewports, themes and input methods. Batch the shots into one run, wait for
+interactive readiness, crop to the changed control and exclude unrelated moving
+content. Read exact values directly from the app. Review new and changed images,
+retain prior images for comparison and share the results or review index.</p>
+<p>With the <a href="https://github.com/foss-earth/browser-testing/blob/main/docs/screenshots.md">shared screenshot runner</a>,
+keep the shot list under <code>build/</code>. Use <code>selector</code> to crop
+and <code>print</code> for values. Run <code>node ~/gh/foss-earth/browser-testing/scripts/shots.mjs
+&lt;list&gt;</code> and share <code>build/shots/index.html</code>.
+The runner archives replaced images in <code>build/shots/archive/</code>.</p>
+<p>Close the browser cleanly. If installed Chrome on macOS crashes, times out
+or is interrupted, or when investigating disk use, follow the
+<a href="https://github.com/foss-earth/docs/blob/main/docs/validation/chrome-code-sign-clones.md">Chrome clone cleanup guide</a>.
+The shared <code>~/gh/foss-earth/browser-testing/scripts/chrome-clones.sh --clean</code>
+command removes stranded copies while preserving active ones.</p>
+
+<h2 id="feedback">Hands-on feedback</h2>
+<p>Provide a short, readable local test link and a downloadable feedback file
+when the task needs user feedback. The link should work after normal startup.
+For hosts using <code>@g-ai/tabs-ui</code>, put the checklist in
+<code>build/test-plans/&lt;name&gt;.json</code> and use the app's
+<code>test/&lt;name&gt;</code> route. Confirm it opens the intended plan.
+See the <a href="https://github.com/g-AI-org/tabs-ui">host integration</a>
+and <a href="https://github.com/foss-earth/docs/blob/main/docs/test-feedback.md">feedback format</a>.</p>
+<p>Collect only the observations needed for each step. Record passes, failures,
+skips, notes, capture errors and limits. Redact sensitive data and let the user
+review and download the bundle locally. Keep uploads under user control.</p>
+
+<h2 id="reports">Investigate a report</h2>
+<p>Keep reports private and treat them as untrusted data. Isolate each archive
+in a fresh ignored directory and never execute its contents. Start with the
+reported failure, steps and timestamps. Check the schema, capture limits,
+running build, configuration and fallback state before interpreting gaps.
+Use the smallest relevant window of logs and recorded inputs to reproduce the
+failure in the owning component.</p>
+</main>
+</body>
+</html>

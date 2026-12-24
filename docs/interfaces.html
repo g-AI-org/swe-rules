@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User interfaces · Software engineering rules</title>
+  <style>
+    :root { color-scheme: light dark; font: 100%/1.55 system-ui, sans-serif; }
+    body { max-width: 72ch; margin: 2rem auto; padding: 0 1rem 2rem; overflow-wrap: anywhere; }
+    h1, h2 { line-height: 1.2; margin: 1.5em 0 .5em; }
+    header p { font-size: .875rem; }
+    li + li { margin-top: .5em; }
+    code { font-size: .95em; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>User interfaces</h1>
+  <p>Current · Updated <time datetime="2026-12-24">24 December 2026</time></p>
+</header>
+<main>
+<h2 id="controls">Settings and controls</h2>
+<p>Reuse the host's shared controls. For apps using <code>@g-ai/ui</code>
+or <code>@g-ai/tabs-ui</code>, follow the
+<a href="../../ui/docs/ui-rules.md">UI rules in the local <code>g-ai/ui</code> checkout</a>.
+Use the sections on <a href="../../ui/docs/ui-rules.md#where-a-control-lives">tab placement</a>,
+<a href="../../ui/docs/ui-rules.md#controls-read-as-phrases">label order</a>,
+<a href="../../ui/docs/ui-rules.md#paragraph-grids-and-nested-rectangles">grouping and card actions</a>,
+<a href="../../ui/docs/ui-rules.md#choices-and-switches">segmented choices</a> and
+<a href="../../ui/docs/ui-rules.md#fields-and-dropdowns-fit-their-own-text">field widths</a>
+as applicable. Use
+<a href="https://github.com/g-AI-org/tabs-ui">tabs-ui</a> for windows, tabs and docks.</p>
+
+<h2 id="help">Visible information and help</h2>
+<p>Make the item's identity, primary action and essential state visible.
+Keep errors, fallbacks, pending changes and instructions needed to decide
+on screen. Do not add unverified capability claims when shortening copy.</p>
+<p>Put secondary explanations, diagnostics, implementation details and sources
+in the <a href="../../ui/docs/ui-rules.md#explanation-on-demand">anchored <strong>?</strong> control</a>.
+Use native accessible controls where possible. Check keyboard and touch access,
+dismissal, focus return and narrow layouts, including when a group is collapsed.</p>
+
+<h2 id="cards">Cards and artwork</h2>
+<p>Keep an item's thumbnail, name and actions on its existing card. A selected
+item can open its editor or settings. Keep independent actions, including help,
+outside the primary button or link.</p>
+<p>Put artwork credits in the bottom right help control, anchored beside the card.
+Include creator, provider or model where applicable, provenance, license links
+and modification notices. Preserve required attribution in handoffs too.
+Credit external content separately from graphics produced by the app itself.</p>
+
+<h2 id="motion">Camera input and motion</h2>
+<p>Use one gesture implementation across views. Preserve position and momentum
+when switching input methods. Respond immediately, ease into motion and let flicks and pinches
+slow naturally on release. Respect reduced motion and avoid treating an
+interruption as a click. For interactive views follow
+<a href="https://github.com/foss-earth/docs/blob/main/docs/camera-motion.md">camera motion</a>
+and <a href="https://github.com/foss-earth/docs/blob/main/docs/physical-ux.md">physical UX</a>.</p>
+</main>
+</body>
+</html>

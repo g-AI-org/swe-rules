@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Builds and virtual machines · Software engineering rules</title>
+  <style>
+    :root { color-scheme: light dark; font: 100%/1.55 system-ui, sans-serif; }
+    body { max-width: 72ch; margin: 2rem auto; padding: 0 1rem 2rem; overflow-wrap: anywhere; }
+    h1, h2 { line-height: 1.2; margin: 1.5em 0 .5em; }
+    header p { font-size: .875rem; }
+    li + li { margin-top: .5em; }
+    code { font-size: .95em; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Builds and virtual machines</h1>
+  <p>Current · Updated <time datetime="2026-12-24">24 December 2026</time></p>
+</header>
+<main>
+<p>Use the smallest resource budget the work justifies. Measure before increasing it.
+Treat laptop memory, CPU time and heat as shared resources.</p>
+
+<h2 id="before">Before a build or VM</h2>
+<ul>
+  <li>Choose the exact targets first. For one board, build only the requested artifacts.
+  Skip unrelated device trees, modules and images.</li>
+  <li>Check for a running build or guest and reusable outputs. Reuse them when the source
+  tree, configuration and toolchain match. Avoid starting a duplicate.</li>
+  <li>Build natively on a supported host with the required toolchain. Use a container
+  or VM only for a documented host, isolation or toolchain requirement. Record why.</li>
+  <li>Use a compiler compatible with the target. Before replacing a toolchain known to
+  work on the hardware with a newer native compiler, validate the resulting firmware.</li>
+  <li>Size guest RAM from measurements for this task. A full image recommendation can
+  overstate what a kernel or bootloader build needs. Distinguish configured guest RAM,
+  memory available inside the guest and the VM's physical footprint on the host.</li>
+  <li>Set an explicit job limit. On a thermally constrained laptop, start with one job.
+  Increase it only when the time saved justifies the extra CPU load and heat.
+  Avoid unbounded defaults such as <code>-j$(nproc)</code>.</li>
+</ul>
+
+<h2 id="reuse">Reuse and cleanup</h2>
+<ul>
+  <li>Keep builds incremental. Reuse source, object and package caches, including
+  <code>ccache</code> where supported.</li>
+  <li>Use a required build for resource experiments. Avoid duplicate clean builds
+  just to compare memory settings. Run <code>make clean</code> only when necessary.
+  Preserve successful binaries, logs, configurations and checksums before cleanup.</li>
+  <li>If heat or memory pressure rises, pause and reassess targets, parallelism and
+  reuse. Prefer a longer run with one job when limiting peak load matters more.</li>
+  <li>Stop idle VMs and build processes you started when the work ends.
+  Leave other people's running jobs alone.</li>
+</ul>
+
+<h2 id="measurements">Record actual resource use</h2>
+<p>For significant builds, record the source revision, compiler and toolchain,
+targets, job count, elapsed time, CPU time or utilization and peak RSS.
+For a VM, also record guest RAM allocation, available memory and swap inside the
+guest, and the host's measured VM footprint. Label each measurement by its source.</p>
+<p>Report wall power or energy only if measured directly. CPU utilization alone
+cannot establish either.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code, data and performance · Software engineering rules</title>
+  <style>
+    :root { color-scheme: light dark; font: 100%/1.55 system-ui, sans-serif; }
+    body { max-width: 72ch; margin: 2rem auto; padding: 0 1rem 2rem; overflow-wrap: anywhere; }
+    h1, h2 { line-height: 1.2; margin: 1.5em 0 .5em; }
+    header p { font-size: .875rem; }
+    li + li { margin-top: .5em; }
+    code { font-size: .95em; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Code, data and performance</h1>
+  <p>Current · Updated <time datetime="2026-12-24">24 December 2026</time></p>
+</header>
+<main>
+<h2 id="ownership">Keep one implementation</h2>
+<p>Find the module that owns the behavior. Extend it and call its public interface
+from features, screens and packages. Keep common policy in that module and put
+device, platform and provider differences in adapters. Use the project's shared
+components and validators directly. Fix defects at their source.</p>
+<p>Prefer standard interfaces and portable files and reports. Keep the program
+usable across editors, agent products, hosts and vendors when a standard
+interface exists. Take an extension's identity from its manifest. Keep optional
+extensions opt-in and load them only when selected.</p>
+
+<h2 id="data">Prepare stable data once</h2>
+<p>Compute stable data during preparation or build. Record its source and any
+fallback. At runtime, recompute derived values when their inputs change.
+Repeat a calculation only when doing so is cheaper than retaining its result.
+Before retiring a legacy path, populate and validate the replacement for every
+consumer.</p>
+<p>Stop timers, polling and refresh work when there is nothing left to do.
+Coalesce redraw requests and render only when the visible result changes.
+If a resource is still loading, request a frame when it becomes ready.
+Prepare replacements before swapping them into view so the current content
+remains usable. See <a href="https://github.com/foss-earth/docs/blob/main/docs/render-on-demand.md">render on demand</a>.</p>
+
+<h2 id="kernels">Numeric kernels and concurrency</h2>
+<p>Keep heavy work off the main thread unless it requires that thread.
+Use bounded workers and shared memory where measurements justify them.
+For TypeScript applications with Rust/WebAssembly kernels, keep the reference
+and optimized implementation in the owning package, with Rust under
+<code>wasm/</code>. Compare outputs on the same inputs before enabling the
+optimized path. Retain a working reference fallback and expose the reason
+when it runs. See the <a href="https://github.com/foss-earth/docs/blob/main/docs/webassembly-cores.md">WebAssembly guide</a>.</p>
+
+<h2 id="failures">Make failures explicit</h2>
+<p>Distinguish the requested configuration from what actually ran. If a specific
+component is required, report a missing component and stop that operation.
+When a fallback is allowed, show which implementation is active and why.
+Contain a component failure at its boundary, record the state needed to reproduce
+it and keep independent work running where safe.</p>
+</main>
+</body>
+</html>

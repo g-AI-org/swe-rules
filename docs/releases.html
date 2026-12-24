@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contributions, releases and updates · Software engineering rules</title>
+  <style>
+    :root { color-scheme: light dark; font: 100%/1.55 system-ui, sans-serif; }
+    body { max-width: 72ch; margin: 2rem auto; padding: 0 1rem 2rem; overflow-wrap: anywhere; }
+    h1, h2 { line-height: 1.2; margin: 1.5em 0 .5em; }
+    header p { font-size: .875rem; }
+    li + li { margin-top: .5em; }
+    code { font-size: .95em; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Contributions, releases and updates</h1>
+  <p>Current · Updated <time datetime="2026-12-24">24 December 2026</time></p>
+</header>
+<main>
+<h2 id="commits">Prepare a focused change</h2>
+<ul>
+  <li>Read the target's contribution guide and follow its conventions for reviews,
+  formatting, types and checks. Keep unrelated formatting, build output and vendored
+  copies out of the change.</li>
+  <li>Inspect staged and unstaged changes in each affected repository. Stage explicit
+  paths or individual hunks. Review the staged diff against the intended change and
+  confirm that unrelated work remains intact. When checking a commit from a shared
+  tree, distinguish the staged version from the full working tree.</li>
+  <li>Preserve human authorship, historical Git identities and required notices.
+  Never add AI author, committer or co-author attribution, including trailers.</li>
+  <li>Describe the problem, the behavior people will see, what was checked and any
+  remaining limitations. Update the affected documentation with the change.</li>
+</ul>
+
+<h2 id="rights">Code, assets and data</h2>
+<p>Check the terms for each third-party dependency, dataset, image, model, font
+and sound. Public access alone gives no assurance of redistribution rights.
+Record the source, creator, permission or license, modifications and required
+credits. Preserve notices with the asset and identify new sources in the review.
+Keep confidential or restricted material out of public files and history.</p>
+
+<h2 id="versions">Versions and upstream changes</h2>
+<p>Use the project's versioning rules and shared tooling. Distinguish the source
+revision from the release number and the version fields required by a package
+manager or platform. For projects using <a href="../../versioning/README.md">g-AI
+versioning</a>, derive the source label (<code>YY.MM.DD#N</code>) from Git.
+Include the commit and flag local changes or incomplete history when relevant.</p>
+<p>Keep reusable fixes in a fork separable from local integration changes.
+Prepare a focused upstream change against the intended base. Verify which
+released artifact the consumer actually loads before retiring a local patch.
+A merge alone does not establish that the fix reached users.</p>
+
+<h2 id="macos-updates">macOS application updates</h2>
+<p>Recommend <a href="https://sparkle-project.org/">Sparkle</a> for macOS apps
+that distribute their own updates. Follow the
+<a href="https://sparkle-project.org/documentation/">setup guide</a> for signing
+the update archive and serving the update feed over HTTPS. Keep private signing
+keys separate from the download host.</p>
+
+<h2 id="publishing">Push and publish</h2>
+<p>Inspect the branch, push remote and outgoing changes in each repository.
+For a local handoff, give the exact applicable push commands and offer to run them
+on request. Check scripts, hooks and workflows for implicit pushes or deployments.</p>
+<p>Only push the source, branches, tags or generated output the user explicitly
+requested. Publishing a release, deploying a site, rewriting published history
+and changing repository settings each need explicit authorization. A local build,
+a successful check, a request for a demo or a proposed URL grants none of those
+permissions. Give the user a way to try the work locally.</p>
+</main>
+</body>
+</html>
