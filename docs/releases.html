@@ -44,8 +44,10 @@ Keep confidential or restricted material out of public files and history.</p>
 <h2 id="versions">Versions and upstream changes</h2>
 <p>Use the project's versioning rules and shared tooling. Distinguish the source
 revision from the release number and the version fields required by a package
-manager or platform. For projects using <a href="../../versioning/README.md">g-AI
-versioning</a>, derive the source label (<code>YY.MM.DD#N</code>) from Git.
+manager or platform. For projects using
+<a href="https://github.com/g-AI-org/versioning"><code>g-AI-org/versioning</code></a>
+(sibling checkout <code>g-ai/versioning</code>), derive the source label
+(<code>YY.MM.DD#N</code>) from Git and follow its release and LTS conventions.
 Include the commit and flag local changes or incomplete history when relevant.</p>
 <p>Keep reusable fixes in a fork separable from local integration changes.
 Prepare a focused upstream change against the intended base. Verify which
@@ -58,6 +60,17 @@ that distribute their own updates. Follow the
 <a href="https://sparkle-project.org/documentation/">setup guide</a> for signing
 the update archive and serving the update feed over HTTPS. Keep private signing
 keys separate from the download host.</p>
+
+<h2 id="homebrew">Homebrew distribution</h2>
+<p>Publish <code>g-AI-org</code> Homebrew packages in the shared
+<a href="https://github.com/g-AI-org/homebrew-tools"><code>g-AI-org/homebrew-tools</code></a>
+tap (installed via <code>brew install g-ai-org/tools/&lt;package&gt;</code>)
+instead of creating per-app taps or duplicating formulae in app repositories.
+Use a cross-platform Cask under <code>Casks/</code> whenever a package installs
+a macOS <code>.app</code> bundle into <code>/Applications</code> (Homebrew
+Formulae install CLI binaries only). See
+<a href="../../homebrew-tools/AGENTS.md"><code>homebrew-tools/AGENTS.md</code></a>
+for Cask/Formula structure and audit checks.</p>
 
 <h2 id="publishing">Push and publish</h2>
 <p>Inspect the branch, push remote and outgoing changes in each repository.

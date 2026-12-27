@@ -28,8 +28,14 @@ Treat laptop memory, CPU time and heat as shared resources.</p>
   Skip unrelated device trees, modules and images.</li>
   <li>Check for a running build or guest and reusable outputs. Reuse them when the source
   tree, configuration and toolchain match. Avoid starting a duplicate.</li>
-  <li>Build natively on a supported host with the required toolchain. Use a container
-  or VM only for a documented host, isolation or toolchain requirement. Record why.</li>
+  <li>Build natively on a supported host with the required toolchain. Prefer native
+  cross-compilers (<code>zig cc</code>, <code>cargo-zigbuild</code>, LLVM/Clang,
+  or bare-metal cross GCC) plus a minimal target sysroot over spinning up a Linux
+  VM. Use a container or VM only for a documented host, isolation or toolchain
+  requirement with explicit user approval, and record why.</li>
+  <li>Treat host SSD capacity as a scarce resource. Measure allocated disk space
+  (not only sparse apparent size), cap VM disks tightly, and never reuse one
+  project's VM to accumulate unrelated builds in <code>/tmp</code>.</li>
   <li>Use a compiler compatible with the target. Before replacing a toolchain known to
   work on the hardware with a newer native compiler, validate the resulting firmware.</li>
   <li>Size guest RAM from measurements for this task. A full image recommendation can
@@ -49,7 +55,9 @@ Treat laptop memory, CPU time and heat as shared resources.</p>
   Preserve successful binaries, logs, configurations and checksums before cleanup.</li>
   <li>If heat or memory pressure rises, pause and reassess targets, parallelism and
   reuse. Prefer a longer run with one job when limiting peak load matters more.</li>
-  <li>Stop idle VMs and build processes you started when the work ends.
+  <li>Stop idle VMs and build processes you started when the work ends. Clean
+  temporary build trees and package caches, run <code>fstrim</code> on retained
+  VM disks, and delete disposable VMs once their artifacts are copied out.
   Leave other people's running jobs alone.</li>
 </ul>
 
