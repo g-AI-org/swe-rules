@@ -19,26 +19,29 @@
   <p>Proposal · Updated <time datetime="2026-12-28">28 December 2026</time></p>
 </header>
 <main>
-<p>Use the least expensive model and the smallest amount of context and parallel
-work that can deliver the requested result. Treat scarce high-reasoning quota
-as a resource to budget. More model calls and more workers are costs to justify,
-not signs of quality.</p>
+<p>Always use the cheapest model that can do the job to the required quality,
+under the user's privacy, tool and delivery constraints. Use the smallest
+amount of context and parallel work that can deliver the requested result.
+Treat scarce high-reasoning quota as a resource to budget. More model calls and
+more workers are costs to justify, not signs of quality.</p>
 
 <h2 id="selection">Choose for the actual work</h2>
-<p>Respect a user's explicit model, provider and conversation preference. Do not
-silently switch the current conversation to another model or provider. If you
-can select a model for a separate worker, choose the least expensive one that
-can complete that worker's bounded task. Do not assume a child uses the same
-model, price tier or quota as its parent. Check the selected model when that
-information is available. If the only available choice is a higher-cost model
-and the task is routine, keep the work in its current context instead of
-starting that worker.</p>
-<p>A user's selection of a high-reasoning model for the current conversation
+<p>Apply a user's explicit model, provider or workflow constraint to the scope
+they gave it. Do not silently switch the current conversation to a different
+provider. For each independently selectable task or worker, choose the cheapest
+model capable of meeting its acceptance criteria. Do not assume a child uses
+the same model, price tier or quota as its parent. Check the selected model
+when that information is available. If the only available choice is a
+higher-cost model and the task is routine, keep the work in its current context
+instead of starting that worker.</p>
+<p>A user's selection of a high-reasoning model for one conversation or task
 does not authorize multiplying that choice across child sessions. Check and
-budget every new session separately. When the platform exposes an available
-model tier, use it instead of guessing from the provider or model name. If
+budget every new session separately. When the platform exposes model tiers,
+use that information instead of guessing from a provider or model name. If
 selection or metering is hidden, do not promise a cost saving or start extra
-high-reasoning sessions for routine work.</p>
+high-reasoning sessions for routine work. If an organization maintains a
+model catalog, use current, role-specific evidence from it; a single overall
+rank does not establish capability for a particular job.</p>
 
 <p>Routine edits, repository inspection, formatting, link checks, commit
 bookkeeping and ordinary test runs usually need the standard efficient model.
