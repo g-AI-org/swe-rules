@@ -9,6 +9,8 @@ Follow the target repository's instructions and open only the guides relevant to
   [Model and agent budget](docs/models-and-agents.html).
 - Match model, context and worker count to the task. Start with direct work and
   no workers. See [Model and agent budget](docs/models-and-agents.html).
+- When a worker is needed, launch it with the host's `auto` runtime mode when
+  available. Do not choose `full-access` to avoid command approval prompts.
 - Push, publish, deploy, rewrite published history or change repository settings only when the user explicitly requests that action.
 
 ## Task guides

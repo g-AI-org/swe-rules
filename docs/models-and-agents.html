@@ -103,6 +103,14 @@ Do not run multiple reviewers against the same change unless independent
 review catches a concrete risk that warrants its cost. Stop duplicate or
 superseded work promptly. The coordinator checks the result and integrates it
 once; parallel model agreement is not verification.</p>
+<p>When a worker is needed, select the host's <code>auto</code> runtime mode
+for the worker so routine commands do not require repeated manual approval.
+This is an approval workflow choice, not a request for unrestricted access:
+use the host's normal automatic safety gates and grant only the permissions
+the task needs. Do not choose <code>full-access</code> to silence prompts, and
+do not substitute an edit-only auto-accept mode when command approval is still
+required. If <code>auto</code> is unavailable, choose the least permissive
+supported mode and tell the user if commands will still need approval.</p>
 
 <h2 id="examples">Common routing</h2>
 <table>
