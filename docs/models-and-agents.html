@@ -41,7 +41,33 @@ use that information instead of guessing from a provider or model name. If
 selection or metering is hidden, do not promise a cost saving or start extra
 high-reasoning sessions for routine work. If an organization maintains a
 model catalog, use current, role-specific evidence from it; a single overall
-rank does not establish capability for a particular job.</p>
+rank does not establish capability for a particular job. Prefer an evidence
+catalog assembled from existing public benchmarks and provider data over
+commissioning costly benchmark runs. Record the source and date, model version
+and variant, benchmark and harness, provider or hardware, quantization, and
+whether the result is vendor-reported or independently measured. Keep role
+rankings separate and show where evidence is missing instead of inventing one
+universal score.</p>
+
+<h2 id="privacy">Respect data boundaries while reducing cost</h2>
+<p>Before sending project content to hosted inference, verify the current
+terms and controls for the account, provider, exact endpoint, model and feature.
+Check prompt and response retention separately from training use. A free tier,
+a router setting or a broad vendor claim alone does not establish either.
+Confirm that routing cannot fall back to an endpoint outside the user's policy,
+and account for content logging, caching, batch or other stateful features.
+Distinguish retained operational metadata from prompt content and write down any
+security or legal exceptions. When the user's no-retention and no-training
+requirements cannot be verified for the actual route, keep the content local
+or use an already-approved path. Never send secrets.</p>
+<p>Local inference can reduce marginal token cost and keep project content on
+owned hardware, but it is still subject to capability, setup, power and
+maintenance costs. Check model and runtime compatibility on the actual device;
+parameter count or vendor benchmarks alone do not establish that it will fit
+or meet the task's quality bar. Prefer a capable local model for routine,
+low-risk work when it is the cheapest suitable option. Keep a local inference
+service private to the machine unless a separately reviewed, authenticated
+network design is required.</p>
 
 <p>Routine edits, repository inspection, formatting, link checks, commit
 bookkeeping and ordinary test runs usually need the standard efficient model.

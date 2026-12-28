@@ -3,7 +3,10 @@
 Follow the target repository's instructions and open only the guides relevant to the task. Resolve these links from this file.
 
 - Preserve other people's work. Keep credentials and personal data private.
-- Use the smallest practical resource budget. Measure before increasing it.
+- Always use the cheapest model that can meet the task's required quality,
+  subject to the user's privacy, tool and delivery constraints. Use the
+  smallest practical context and worker count. See
+  [Model and agent budget](docs/models-and-agents.html).
 - Match model, context and worker count to the task. Start with direct work and
   no workers. See [Model and agent budget](docs/models-and-agents.html).
 - Push, publish, deploy, rewrite published history or change repository settings only when the user explicitly requests that action.
