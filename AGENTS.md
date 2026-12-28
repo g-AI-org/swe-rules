@@ -4,12 +4,15 @@ Follow the target repository's instructions and open only the guides relevant to
 
 - Preserve other people's work. Keep credentials and personal data private.
 - Use the smallest practical resource budget. Measure before increasing it.
+- Match model, context and worker count to the task. Start with direct work and
+  no workers. See [Model and agent budget](docs/models-and-agents.html).
 - Push, publish, deploy, rewrite published history or change repository settings only when the user explicitly requests that action.
 
 ## Task guides
 
 | Task | Guide |
 | --- | --- |
+| Choose a model, scope a high-reasoning session or delegate | [Model and agent budget](docs/models-and-agents.html) |
 | Find the owner, handle files or secrets, resume work, write docs | [Working in a repository](docs/workflow.html) |
 | Reuse code, prepare data, optimize or handle failures | [Code and performance](docs/engineering.html) |
 | Build, run a VM or measure resource use | [Builds and virtual machines](docs/builds.html) |

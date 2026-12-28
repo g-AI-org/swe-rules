@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model and agent budget · Software engineering rules</title>
+  <style>
+    :root { color-scheme: light dark; font: 100%/1.55 system-ui, sans-serif; }
+    body { max-width: 72ch; margin: 2rem auto; padding: 0 1rem 2rem; overflow-wrap: anywhere; }
+    h1, h2 { line-height: 1.2; margin: 1.5em 0 .5em; }
+    header p { font-size: .875rem; }
+    li + li { margin-top: .5em; }
+    code { font-size: .95em; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Model and agent budget</h1>
+  <p>Proposal · Updated <time datetime="2026-12-28">28 December 2026</time></p>
+</header>
+<main>
+<p>Use the least expensive model and the smallest amount of context and parallel
+work that can deliver the requested result. Treat scarce high-reasoning quota
+as a resource to budget. More model calls and more workers are costs to justify,
+not signs of quality.</p>
+
+<h2 id="selection">Choose for the actual work</h2>
+<p>Respect a user's explicit model, provider and conversation preference. Do not
+silently switch the current conversation to another model or provider. If you
+can select a model for a separate worker, choose the least expensive one that
+can complete that worker's bounded task. Do not assume a child uses the same
+model, price tier or quota as its parent. Check the selected model when that
+information is available. If the only available choice is a higher-cost model
+and the task is routine, keep the work in its current context instead of
+starting that worker.</p>
+<p>A user's selection of a high-reasoning model for the current conversation
+does not authorize multiplying that choice across child sessions. Check and
+budget every new session separately. When the platform exposes an available
+model tier, use it instead of guessing from the provider or model name. If
+selection or metering is hidden, do not promise a cost saving or start extra
+high-reasoning sessions for routine work.</p>
+
+<p>Routine edits, repository inspection, formatting, link checks, commit
+bookkeeping and ordinary test runs usually need the standard efficient model.
+Reserve a high-reasoning session for work with substantial uncertainty,
+novel architecture, difficult root-cause analysis, consequential security or
+data decisions, or unusually complex implementation where deeper reasoning can
+materially improve the result. An urgent or important label alone does not
+justify the most expensive model. Higher reasoning does not replace tests,
+measurements or domain review.</p>
+
+<h2 id="focused-session">Keep high-reasoning work narrow</h2>
+<p>When high-reasoning work is justified, use one focused session for the
+central problem. State the decision to resolve, the evidence to inspect,
+constraints, requested output and acceptance criteria first. Supply only the
+relevant files and history. Summarize older work with verified facts instead
+of forwarding a transcript or repository dump. Keep independent routine work
+out of that session where a capable lower-cost worker can handle it.</p>
+<p>Use the same workflow the user requested for a worker, including a separate
+top-level conversation when requested. That preference determines the form of
+the work, while the task still determines the worker's model. Do not turn a
+request for independent conversations into a high-tier swarm.</p>
+
+<h2 id="delegation">Delegate only work that can proceed independently</h2>
+<p>The default number of workers is zero. Delegate a bounded task only when
+another worker can make useful progress at the same time without needing the
+coordinator's next result. Avoid delegation for routine file reads, a second
+pass over the same work, trivial changes, mechanical tests, commits or status
+updates. Starting a worker has context, review and integration costs even when
+its prompt is short.</p>
+<p>Keep each worker's paths, question and deliverable distinct. Start the
+smallest useful set, share only necessary context and use short staged waves.
+Do not run multiple reviewers against the same change unless independent
+review catches a concrete risk that warrants its cost. Stop duplicate or
+superseded work promptly. The coordinator checks the result and integrates it
+once; parallel model agreement is not verification.</p>
+
+<h2 id="examples">Common routing</h2>
+<table>
+  <thead><tr><th>Task</th><th>Usual approach</th></tr></thead>
+  <tbody>
+    <tr><td>Rename files, update links, check status or make a small isolated edit</td><td>One direct session on an efficient model</td></tr>
+    <tr><td>Explore a hard cross-repository failure or design a new data architecture</td><td>One focused high-reasoning session, with a narrow brief</td></tr>
+    <tr><td>Run independent tests or document separate already-understood areas</td><td>Optional low-cost workers only when parallel time saved exceeds coordination and review</td></tr>
+    <tr><td>Implement several tightly coupled changes or resolve an open-ended issue</td><td>One accountable worker or coordinator, then focused verification</td></tr>
+  </tbody>
+</table>
+
+<h2 id="reporting">Make resource choices visible</h2>
+<p>Do not claim a task used a cheaper model or saved quota unless the selected
+model and metering can establish that. If a task truly needs a model or number
+of workers unavailable within the user's settings, explain the concrete
+reason and ask before adding paid or higher-cost capacity. If the work can
+continue without that choice, proceed with the available efficient path.</p>
+</main>
+</body>
+</html>
