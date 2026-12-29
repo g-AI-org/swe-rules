@@ -1,18 +1,25 @@
 # Software engineering rules
 
-Follow the target repository's instructions and open only the guides relevant to the task. Resolve these links from this file.
+Follow the target repository's instructions. Resolve links from this file.
+Read only the guide sections required for your assignment.
 
 - Preserve other people's work. Keep credentials and personal data private.
-- Always use the cheapest model that can meet the task's required quality,
-  subject to the user's privacy, tool and delivery constraints. Use the
-  smallest practical context and worker count. See
-  [Model and agent budget](docs/models-and-agents.html).
-- Read the model guide before launching a worker. Select its model explicitly
-  and prioritize eligible credits by expiry when provider balances are known.
-- Match model, context and worker count to the task. Start with direct work and
-  no workers. See [Model and agent budget](docs/models-and-agents.html).
-- When a worker is needed, launch it with the host's `auto` runtime mode when
-  available. Do not choose `full-access` to avoid command approval prompts.
+- Prefer direct work. Minimize workers, context and total cost for the
+  required quality, privacy and tools. An assigned worker reads its brief
+  and relevant project rules. Skip account and model selection unless
+  actually choosing a model.
+- **Before choosing any session or worker**, including a top-level thread,
+  follow the [budget guide](docs/models-and-agents.html#selection) and check
+  the current sibling `g-ai/best-llm` ranking. Default to Gemini Helium for
+  ordinary work when the private policy is unavailable. Never inherit a
+  premium model by omission. Evidence and scope-specific authorization are
+  required for escalation.
+- Verify the live catalog and, on T3, run `t3 usage limits` on the server.
+  Set the provider instance and model explicitly. Use `auto` when supported.
+  Give each worker only its [role, task and model context](docs/models-and-agents.html#context).
+- When a worker would benefit from live feedback, pause before dispatch and
+  [offer the user a direct conversation](docs/models-and-agents.html#dialogue).
+  Honor an existing choice. Workers may ask the user directly when helpful.
 - Push, publish, deploy, rewrite published history or change repository settings only when the user explicitly requests that action.
 
 ## Task guides
