@@ -7,6 +7,8 @@ Follow the target repository's instructions and open only the guides relevant to
   subject to the user's privacy, tool and delivery constraints. Use the
   smallest practical context and worker count. See
   [Model and agent budget](docs/models-and-agents.html).
+- Read the model guide before launching a worker. Select its model explicitly
+  and prioritize eligible credits by expiry when provider balances are known.
 - Match model, context and worker count to the task. Start with direct work and
   no workers. See [Model and agent budget](docs/models-and-agents.html).
 - When a worker is needed, launch it with the host's `auto` runtime mode when

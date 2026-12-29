@@ -48,6 +48,20 @@ and variant, benchmark and harness, provider or hardware, quantization, and
 whether the result is vendor-reported or independently measured. Keep role
 rankings separate and show where evidence is missing instead of inventing one
 universal score.</p>
+<p>For each new task or worker, use the current <code>g-ai/llm-leaderboard</code>
+checkout when available to identify the cheapest capable model. Check the
+host's live model catalog for runnable variants. In T3 Code, read cached quota
+with <code>t3 usage limits</code> on the host before choosing an account.
+Check the matching model's quota pool, timestamp, remaining balance and reset
+time. Keep account emails and quota output private.</p>
+<p>Exclude accounts whose applicable windows cannot cover the job. Rank
+eligible accounts by the earliest expiry of weekly or other durable credits,
+preferring the largest usable balance when the expiry ties. For a provider
+with both weekly and five-hour windows, rank by the weekly reset and use the
+five-hour window as a capacity check. A provider may meter the same work against both
+windows. Select the provider instance and model explicitly and use the
+smallest suitable context. When required quota information is stale or
+unavailable, identify that limitation and use the best verified option.</p>
 
 <h2 id="privacy">Respect data boundaries while reducing cost</h2>
 <p>Before sending project content to hosted inference, verify the current
