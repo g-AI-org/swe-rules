@@ -1,4 +1,4 @@
-"""Portable checks. Public rules must work without a private policy checkout."""
+"""Portable checks. The shared rules also work without a sibling policy checkout."""
 
 import json
 from pathlib import Path
@@ -40,7 +40,7 @@ class ContextTests(unittest.TestCase):
             self.assertIn(part, text)
         self.assertNotIn("Check the example.", text)
 
-    def test_no_private_checkout_or_unknown_model(self):
+    def test_no_policy_checkout_or_unknown_model(self):
         expected = brief("worker", "testing", "", self.policy)
         self.assertEqual(brief("worker", "testing", "small-id-extra", self.policy), expected)
         self.assertEqual(brief("worker", "testing", "Tiny", self.policy / "absent"), expected)

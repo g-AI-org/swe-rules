@@ -10,8 +10,9 @@ Read only the guide sections required for your assignment.
   actually choosing a model.
 - **Before choosing any session or worker**, including a top-level thread,
   follow the [budget guide](docs/models-and-agents.html#selection) and check
-  the current sibling `g-ai/best-llm` ranking. Default to Gemini Helium for
-  ordinary work when the private policy is unavailable. Never inherit a
+  the current [best-llm](https://github.com/g-AI-org/best-llm) ranking in
+  `g-ai/best-llm`. Default to Gemini Helium for ordinary work when the
+  policy is unavailable. Never inherit a
   premium model by omission. Evidence and scope-specific authorization are
   required for escalation.
 - Verify the live catalog and, on T3, run `t3 usage limits` on the server.
