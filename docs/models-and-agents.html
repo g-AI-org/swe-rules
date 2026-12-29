@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model and agent budget · Software engineering rules</title>
+  <style>
+    :root { color-scheme: light dark; font: 100%/1.55 system-ui, sans-serif; }
+    body { max-width: 72ch; margin: 2rem auto; padding: 0 1rem 2rem; overflow-wrap: anywhere; }
+    h1, h2 { line-height: 1.2; margin: 1.5em 0 .5em; }
+    header p { font-size: .875rem; }
+    li + li { margin-top: .5em; }
+    code { font-size: .95em; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Model and agent budget</h1>
+  <p>Current · Updated <time datetime="2026-12-29">29 December 2026</time></p>
+</header>
+<main>
+<p>Use the cheapest capable model, the smallest useful context and the fewest
+workers that meet the quality, privacy and delivery requirements.
+Follow the user's explicit provider, model and workflow choices for their
+stated scope. Preserve the current provider unless the user requests a change.</p>
+<h2 id="selection">Choose for the actual work</h2>
+<p>This procedure applies to a new coordinator, a top-level thread, a
+delegated task and a follow-up that would incur new cost. A worker already
+assigned a model can skip it unless selecting another session.</p>
+<ol>
+  <li>Set the acceptance check and scope first. Use the cheapest capable model
+  for each assignment. Coordination, research, a large prompt, a production
+  goal and work across repositories alone do not establish a need for a
+  premium model. Separate the hard decision from routine execution.</li>
+  <li>Check the current sibling <code>g-ai/best-llm</code> checkout and its
+  <a href="https://github.com/g-AI-org/best-llm">public upstream</a> when
+  accessible. Compare the local revision and any local changes with upstream
+  once per wave. Preserve local edits. Read the dated ranking with
+  <code>python3 ../best-llm/route.py TASK</code> from <code>swe-rules</code>.
+  Use <code>--list</code> for task keys. Apply the latest approved policy,
+  subject to the user's instructions. Never transmit private repository data
+  to an unapproved inference service.</li>
+  <li>Check the host's live provider catalog, privacy constraints and account
+  capacity below. For a proposed model run <code>python3 ../best-llm/route.py
+  TASK --check ID --eligible ID ...</code> with eligible IDs only. Inspect
+  a rejection before dispatch. Record the task, reuse or new session, model,
+  relative cost, reason, acceptance check and escalation trigger concisely.
+  Keep account details private.</li>
+  <li>If the catalog checkout or ranking is missing, stale or unreadable,
+  say so. The ordinary fallback here is Gemini Helium, including routine
+  coding, research and coordination. Consider Hydrogen only when current
+  quality and cost evidence supports the task. Neon is for a demonstrated
+  need for stronger coding, Sol 6.2 for hard reasoning and Astra 6.3 for
+  exceptional difficulty. Missing metering or a failed lookup never justifies
+  an automatic upgrade. Continue directly where possible.</li>
+  <li>For an escalation, identify the exact failed check and materially
+  different attempts, or a specific capability gap known up front. Give
+  only that part to a stronger model. Verify that the user authorized
+  the specific premium work or budget before starting it. Existing
+  authorization covers its stated scope. Never infer authorization from
+  the parent model. Return routine follow-up to the economical route.</li>
+</ol>
+<p>Check official model tiers where available. Compare role-specific evidence
+from existing benchmarks and provider data before considering a new benchmark.
+Record the date, source, variant, harness, hardware or provider, quantization
+and whether the measurement was independent. Identify missing evidence.
+A single score cannot determine suitability for every role.</p>
+
+<h3 id="quota">Select an eligible account</h3>
+<p>In T3 Code, read cached quota
+with <code>t3 usage limits</code> on the host before choosing an account.
+Check the matching model's quota pool, timestamp, remaining balance and reset
+time. Keep account emails and quota output private. Treat missing or stale
+metering as unknown.</p>
+<p>Exclude accounts whose applicable windows cannot cover the job. Rank
+eligible accounts by the earliest expiry of weekly or other durable credits,
+preferring the largest usable balance when the expiry ties. For a provider
+with both weekly and five-hour windows, rank by the weekly reset and use the
+five-hour window as a capacity check. A provider may meter the same work against both
+windows. Select the provider instance and model explicitly and use the
+smallest suitable context. When required quota information is stale or
+unavailable, identify that limitation and use the best verified option.</p>
+
+<h2 id="context">Give each session only the context it needs</h2>
+<p>Keep startup files small. Link to the shared rules and the local repository
+instructions. Select a role and task from the actual assignment. Use the
+verified model ID for the model hint. Unknown IDs receive neutral guidance.
+Never give a worker the parent's transcript, raw quota, unrelated
+documentation or credentials. Scope rules and safety checks apply to every
+model. A context hint cannot grant tools, spend, delegation or other access.</p>
+<p>From this checkout, run <code>python3 context.py worker testing
+--model gemini-helium</code> to prepare a short testing brief, or
+<code>python3 context.py coordinator coordination --model gemini-helium</code>
+for coordination. Pass the resulting block with the relevant paths, expected
+result and verification. Put the generated block first. A worker receiving the block skips regeneration.
+The model selection check runs separately, before the session starts.
+Read more guides only as the task requires. No model call is needed to
+generate or test context.</p>
+<p>In T3, check the project root and registered repositories before assigning
+edits. Keep each assignment inside its owning checkout. If routine edits
+repeatedly trigger workspace approvals, correct the scope or dispatch from
+the owner. Select the model and provider explicitly on each launch and check
+the returned model. Stop an unintended higher-tier launch before sending
+more work. Keep normal safety gates and use <code>auto</code> where supported.</p>
+
+<h2 id="dialogue">Offer the user a direct conversation with a worker</h2>
+<p>Before starting each worker, decide whether talking to the person doing
+the work would help. Good candidates include visual iteration, reproducing
+a problem only the user can see, ambiguous requirements, competing workflow
+choices and research that depends on business priorities. For a self-contained
+test run or a mechanical edit, proceed without interrupting the user.</p>
+<ol>
+  <li>If a conversation would help and the user has no standing preference,
+  pause and ask a specific question through the host's user-input tool.
+  For example, “Would you like to try the map changes directly with the UI
+  worker in a separate thread, or keep feedback here?” Explain the benefit
+  briefly. Wait for the choice before starting that interactive handoff.
+  Continue independent work. Honor a prior choice without asking again.</li>
+  <li>Use an existing interactive worker when possible. If the user chooses
+  a new conversation, use a supported thread where they can reply. Supply
+  its exact link as soon as it opens, with the worker's scope and the first
+  decision. If the host cannot receive replies there, say so and keep a
+  question path open here. Never create an extra agent merely to relay messages.</li>
+  <li>Pass <code>--dialogue direct</code> to <code>context.py</code> for
+  direct feedback or <code>--dialogue coordinator</code> when the user wants
+  one contact. Include the resulting brief. In direct mode the worker can
+  ask the user, show a result, revise it and ask again in the same thread.
+  Ask one concrete question at a time with a useful example or preview.
+  Wait for an answer on the dependent step. Never treat silence as approval.</li>
+  <li>If a need for discussion first appears during the work, the worker
+  can offer that choice then. Avoid duplicate questions. Return decisions,
+  changes, checks and unresolved dependencies to the coordinator without a
+  transcript. The coordinator still owns scope, costs, cross-worker conflicts,
+  verification and integration. Direct contact grants no new permissions.</li>
+</ol>
+
+<h2 id="privacy">Respect data boundaries while reducing cost</h2>
+<p>Before sending project content to hosted inference, verify the current
+terms and controls for the account, provider, exact endpoint, model and feature.
+Check prompt and response retention separately from training use. A free tier,
+a router setting or a broad vendor claim alone does not establish either.
+Confirm that routing cannot fall back to an endpoint outside the user's policy,
+and account for content logging, caching, batch or other stateful features.
+Distinguish retained operational metadata from prompt content and write down any
+security or legal exceptions. When the user's no-retention and no-training
+requirements cannot be verified for the actual route, keep the content local
+or use an already-approved path. Never send secrets.</p>
+<p>Local inference can reduce marginal token cost and keep project content on
+owned hardware, but it is still subject to capability, setup, power and
+maintenance costs. Check model and runtime compatibility on the actual device;
+parameter count or vendor benchmarks alone do not establish that it will fit
+or meet the task's quality bar. Prefer a capable local model for routine,
+low-risk work when it is the cheapest suitable option. Keep a local inference
+service private to the machine unless a separately reviewed, authenticated
+network design is required.</p>
+
+<h2 id="focused-session">Keep high-reasoning work narrow</h2>
+<p>Reserve deeper reasoning for specific hard problems such as novel
+architecture, consequential security decisions or difficult root-cause
+analysis. Give one focused session the decision, evidence, constraints,
+desired output and acceptance check. Keep routine inspection, formatting,
+bookkeeping and testing economical. Preserve the user's requested thread
+structure while budgeting each session independently.</p>
+
+<h2 id="delegation">Delegate only work that can proceed independently</h2>
+<p>Start with zero workers. Use a worker for independent progress when its value
+justifies the context, review and integration costs. Reuse a suitable active
+session. Avoid extra agents for file reads, trivial edits, mechanical tests,
+commits and status. Independent review should address a concrete risk.</p>
+<p>Assign distinct paths, questions and deliverables. Use short waves for
+dependencies. Stop duplicate or superseded work promptly. The coordinator
+verifies the result independently and integrates it once.</p>
+<p>Use the host's <code>auto</code> mode when supported. Never choose
+<code>full-access</code> to avoid prompts. Edit-only auto-accept still needs
+command approvals. Where <code>auto</code> is unavailable, choose the least
+permissive supported mode and mention any remaining approval needs.</p>
+
+<h2 id="examples">Common routing</h2>
+<table>
+  <thead><tr><th>Task</th><th>Usual approach</th></tr></thead>
+  <tbody>
+    <tr><td>Rename files, update links, check status or make a small isolated edit</td><td>One direct session on an efficient model</td></tr>
+    <tr><td>Explore a hard cross-repository failure or design a new data architecture</td><td>One narrow decision with evidence and authorization for any escalation</td></tr>
+    <tr><td>Run independent tests or document separate already-understood areas</td><td>Optional low-cost workers only when parallel time saved exceeds coordination and review</td></tr>
+    <tr><td>Implement several tightly coupled changes or resolve an open-ended issue</td><td>One accountable worker or coordinator, then focused verification</td></tr>
+  </tbody>
+</table>
+
+<h2 id="reporting">Make resource choices visible</h2>
+<p>Do not claim a task used a cheaper model or saved quota unless the selected
+model and metering can establish that. If a task truly needs a model or number
+of workers unavailable within the user's settings, explain the concrete
+reason and ask before adding paid or higher-cost capacity. If the work can
+continue without that choice, proceed with the available efficient path.</p>
+</main>
+</body>
+</html>
