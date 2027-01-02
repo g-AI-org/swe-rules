@@ -4,6 +4,8 @@ Follow the target repository's instructions. Resolve links from this file.
 Read only the guide sections required for your assignment.
 
 - Preserve other people's work. Keep credentials and personal data private.
+- When someone reports an error, [look up the event](docs/testing.html#error-events)
+  in the authorized environment before asking them to copy details.
 - Prefer direct work. Minimize workers, context and total cost for the
   required quality, privacy and tools. An assigned worker reads its brief
   and relevant project rules. Skip account and model selection unless

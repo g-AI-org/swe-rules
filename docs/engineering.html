@@ -16,7 +16,7 @@
 <body>
 <header>
   <h1>Code, data and performance</h1>
-  <p>Current · Updated <time datetime="2026-12-24">24 December 2026</time></p>
+  <p>Current · Updated <time datetime="2026-12-31">31 December 2026</time></p>
 </header>
 <main>
 <h2 id="ownership">Keep one implementation</h2>
@@ -40,6 +40,21 @@ Coalesce redraw requests and render only when the visible result changes.
 If a resource is still loading, request a frame when it becomes ready.
 Prepare replacements before swapping them into view so the current content
 remains usable. See <a href="https://github.com/foss-earth/docs/blob/main/docs/render-on-demand.md">render on demand</a>.</p>
+
+<h2 id="streaming">Show useful results as they arrive</h2>
+<p>Request only the data needed for the current view. Prioritize visible content
+and cancel obsolete work. Get totals from the authoritative source for the
+same filters. Keep transfer progress separate from those totals.</p>
+<p>When a response contains independent records, validate and display the
+first complete records while the rest are in transit. Keep batches bounded,
+respect backpressure and coalesce painting into frames. Preserve complete
+features across chunk boundaries. If validation depends on a final checksum,
+index or shared dictionary, design independently verifiable frames where
+practical. Keep partial results out of completed caches and discard them on
+cancellation or failure.</p>
+<p>Test with a paused stream. Verify that useful content appears before the
+last byte, that a changed selection rejects late results and that the final
+output matches a complete download.</p>
 
 <h2 id="kernels">Numeric kernels and concurrency</h2>
 <p>Keep heavy work off the main thread unless it requires that thread.

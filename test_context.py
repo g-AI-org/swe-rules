@@ -70,6 +70,15 @@ class ContextTests(unittest.TestCase):
         self.assertEqual(scope("[worker research direct] UI testing"), ("worker", "research", "direct"))
         self.assertEqual(scope("Check this"), ("direct", "general", "auto"))
 
+    def test_error_reports_start_with_private_lookup(self):
+        for prompt in ("hey i got a error", "I'm seeing an error", "I hit a 503 error", "last error"):
+            self.assertEqual(scope(prompt), ("direct", "error_report", "auto"))
+        event = {"hookEventName": "SessionStart", "lastUserInput": "Got an error with private detail"}
+        result = json.dumps(session_start(event))
+        self.assertIn("latest error lookup", result)
+        self.assertNotIn("private detail", result)
+        self.assertEqual(scope("Implement a generic error handler")[1], "routine_implementation")
+
     def test_hook_never_echoes_private_material(self):
         event = {"hookEventName": "SessionStart", "modelName": "unknown-secret-model",
                  "lastUserInput": "[worker testing direct] user-secret", "transcriptPath": "secret-file"}
